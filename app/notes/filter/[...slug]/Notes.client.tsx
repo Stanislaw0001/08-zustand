@@ -57,13 +57,9 @@ export default function NotesClient({ tag }: NotesProps) {
 
             {isPending && <p>Завантаження...</p>}
             {isError && <p role="alert">Помилка: {error.message}</p>}
-            {data && (
+            {data && data.notes.length > 0 && (
                 <div className={css.container}>
-                    <NoteList
-                        notes={data.notes}
-                        page={page}
-                        setPage={setPage}
-                    />
+                    <NoteList notes={data.notes} />
                 </div>
             )}
         </main>

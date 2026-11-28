@@ -9,11 +9,9 @@ import css from './NoteList.module.css';
 
 interface NoteListProps {
     notes: Note[];
-    page: number;
-    setPage: (page: number) => void;
 }
 
-export default function NoteList({ notes, page, setPage }: NoteListProps) {
+export default function NoteList({ notes }: NoteListProps) {
     const queryClient = useQueryClient();
     const [errorMessage, setErrorMessage] = useState('');
 
@@ -21,9 +19,6 @@ export default function NoteList({ notes, page, setPage }: NoteListProps) {
         mutationFn: (noteId: string) => deleteNote(noteId),
         onMutate: () => setErrorMessage(''),
         onSuccess: async () => {
-            if (notes.length === 1 && page > 1) {
-                setPage(page - 1);
-            }
             await queryClient.invalidateQueries({ queryKey: ['notes'] });
         },
         onError: (error) => {
